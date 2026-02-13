@@ -1,0 +1,24 @@
+{
+  "name": "karaoke-app",
+  "version": "1.0.0",
+  "description": "Production-ready Karaoke Web Application with Host and Client domains",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:host\" \"npm run dev:client\"",
+    "dev:backend": "npm run dev --workspace=@karaoke/backend",
+    "dev:host": "npm run dev --workspace=@karaoke/host",
+    "dev:client": "npm run dev --workspace=@karaoke/client",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
